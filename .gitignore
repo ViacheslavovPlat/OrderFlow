@@ -32,11 +32,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-# Local environment variants and private key material
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.jks
