@@ -46,8 +46,8 @@ public class OrderRepositoryTest {
     public void setup(){
         this.savedClient = Client.builder()
                 .userName("test")
-                .userPass("fixture-only-01")
-                .email("order-test@example.invalid")
+                .userPass("test-123-!")
+                .email("test@gmail.com")
                 .role(UserRole.USER)
                 .build();
 
