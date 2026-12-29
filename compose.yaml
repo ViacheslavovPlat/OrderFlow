@@ -11,6 +11,7 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - orderflow_pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d
     networks:
       - orderflow_net
     healthcheck:
@@ -19,9 +20,29 @@ services:
       timeout: 5s
       retries: 5
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    profiles: [kc-auth]
+    command: start-dev
+    environment:
+      KC_DB: ${KC_DB}
+      KC_DB_URL: jdbc:postgresql://db:5432/${KC_DB_URL_DATABASE}
+      KC_DB_USERNAME: ${KC_DB_USER}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_BOOTSTRAP_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_BOOTSTRAP_PASSWORD}
+    ports:
+      - "127.0.0.1:${KC_HTTP_PORT:-8080}:8080"
+    networks:
+      - orderflow_net
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   orderflow_pgdata:
-
+    
 networks:
   orderflow_net:
     driver: bridge
